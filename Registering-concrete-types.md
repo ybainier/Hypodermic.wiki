@@ -7,7 +7,7 @@ ContainerBuilder builder;
 
 Consider these classes:
 
-![Sample class hierarchy](http://hypodermic.googlecode.com/hg/resources/home_page_simple_diagram.png "Sample class hierarchy")
+![Sample class hierarchy](https://raw.githubusercontent.com/ybainier/Hypodermic/master/resources/home_page_simple_diagram.png "Sample class hierarchy")
 
 
 #### Basics
