@@ -38,7 +38,7 @@ public:
 class ConsoleMessageWriter : public IMessageWriter
 {
 public:
-    explicit ConsoleMessageWriter(const std::shared_ptr< IMessageSerializer >& serializer)
+    explicit ConsoleMessageWriter(std::shared_ptr< IMessageSerializer > serializer)
         : m_serializer(serializer)
     {
     }
