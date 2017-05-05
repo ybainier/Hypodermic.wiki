@@ -73,8 +73,10 @@ public:
         // Components are registered in a ContainerBuilder
         Hypodermic::ContainerBuilder builder;
 
-        // What we say here is: when I need an IMessageSerializer, I want you to use this implementation.
-        builder.registerType< LengthPrefixedMessageSerializer >().as< IMessageSerializer >();
+        // What we say here is: when I need an IMessageSerializer,
+        // I want you to use this implementation.
+        builder.registerType< LengthPrefixedMessageSerializer >()
+               .as< IMessageSerializer >();
 
         builder.registerType< ConsoleMessageWriter >().as< IMessageWriter >();
 
