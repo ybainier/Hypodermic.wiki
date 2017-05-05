@@ -64,11 +64,10 @@ Since the container is responsible for your components creation, lifetime, etc. 
 ```cpp
 #include "Hypodermic/Hypodermic.h"
 
-
 class Application
 {
 public:
-    void initialize()
+    Application()
     {
         // Components are registered in a ContainerBuilder
         Hypodermic::ContainerBuilder builder;
