@@ -92,7 +92,7 @@ private:
 
 ## Running the application
 
-So how this is helping me? Well, we just have to ask the container to build an instance of `IMessageWriter`.
+So how is this helping me? Well, we just have to ask the container to build an instance of `IMessageWriter`.
 
 ```cpp
 void Application::run()
@@ -112,3 +112,5 @@ So what is happening when we _resolve_ `IMessageWriter`?
 * So it looks for `IMessageSerializer` and sees it is mapped to `LengthPrefixedMessageSerializer`
 * It instantiates `LengthPrefixedMessageSerializer` and pass it to the constructor of `ConsoleMessageWriter`
 * ... and eventually returns a _fresh_ instance of `ConsoleMessageWriter`
+
+You no longer have to know in what order you should construct your objects.
