@@ -1,1 +1,55 @@
-bla bla
+## Basic registrations
+
+### Register a type
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< MessageDispatcher >();
+```
+
+### Register an instance
+
+```cpp
+ContainerBuilder builder;
+
+auto configuration = std::make_shared< DispatcherConfiguration >();
+builder.registerInstance(configuration);
+```
+
+### Register a factory
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerInstanceFactory([](ComponentContext&)
+{
+    return std::make_shared< ThreadPool >(std::thread::hardware_concurrency());
+});
+```
+
+## Registrations as abstractions
+
+When registering _types_, _instances_, or _instance factories_, you may want the container to know them by their abstraction(s).
+
+### Using As
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< MessageDispatcher >().as< IMessageDispatcher >();
+```
+
+The container will give an instance of `MessageDispatcher` when it is asked to resolve a `IMessageDispatcher`.
+
+**Note**: it will no longer be able to resolve `MessageDispatcher` when you use `as`.
+
+### Using AsSelf
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< MessageDispatcher >().as< IMessageDispatcher >().asSelf();
+```
+
+This way, you explicitly tell the container that both `MessageDispatcher` and `IMessageDispatcher` can be resolvable.
