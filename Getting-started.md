@@ -115,3 +115,7 @@ So what is happening when we _resolve_ `IMessageWriter`?
 * ... and eventually returns a _fresh_ instance of `ConsoleMessageWriter`
 
 You no longer have to know in what order you should construct your objects.
+
+## Going further
+
+Not enough for you? Discover what you do by reading [this section](https://github.com/ybainier/Hypodermic/wiki/Registering-components).
