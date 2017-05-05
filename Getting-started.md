@@ -1,3 +1,5 @@
+## Designing a trivial application
+
 Say we have an application that needs to serialize and write some messages.
 
 ```cpp
@@ -52,3 +54,61 @@ private:
     std::shared_ptr< IMessageSerializer > m_serializer;
 };
 ```
+
+Now, let's configure the _container_ to let it know about these _components_.
+
+## Initializing the application
+
+Since the container is responsible for your components creation, lifetime, etc. we have to register the types the application will need very close to the beginning of the program and keep a pointer on the built container.
+
+```cpp
+#include "Hypodermic/Hypodermic.h"
+
+
+class Application
+{
+public:
+    void initialize()
+    {
+        // Components are registered in a ContainerBuilder
+        Hypodermic::ContainerBuilder builder;
+
+        // What we say here is: when I need an IMessageSerializer, I want you to use this implementation.
+        builder.registerType< LengthPrefixedMessageSerializer >().as< IMessageSerializer >();
+
+        builder.registerType< ConsoleMessageWriter >().as< IMessageWriter >();
+
+        // Actually build the `Container` we have just configured.
+        m_container = builder.build();
+    }
+
+    // We will implement this one in a second
+    void run();
+
+private:
+    std::shared_ptr< Hypodermic::Container > m_container;
+}
+```
+
+## Running the application
+
+So how this is helping me? Well, we just have to ask the container to build an instance of `IMessageWriter`.
+
+```cpp
+void Application::run()
+{
+    // Container, give us an instance of `IMessageWriter`.
+    auto messageWriter = m_container->resolve< IMessageWriter >();
+
+    // Alright then, we can write some message.
+    messageWriter->write("The app is running");
+}
+```
+
+So what is happening when we _resolve_ `IMessageWriter`?
+* The container is looking for a *registration* matching this type
+* It sees that `IMessageWriter` is mapped to `ConsoleMessageWriter`
+* Oh but look, `ConsoleMessageWriter` needs a `IMessageSerializer`
+* So it looks for `IMessageSerializer` and sees it is mapped to `LengthPrefixedMessageSerializer`
+* It instantiates `LengthPrefixedMessageSerializer` and pass it to the constructor of `ConsoleMessageWriter`
+* ... and eventually returns a _fresh_ instance of `ConsoleMessageWriter`
