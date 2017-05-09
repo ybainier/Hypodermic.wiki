@@ -118,4 +118,4 @@ You no longer have to know in what order you should construct your objects.
 
 ## Going further
 
-Not enough for you? Discover what you do by reading [this section](https://github.com/ybainier/Hypodermic/wiki/Registering-components).
+Not enough for you? Discover what you can do by reading [this section](https://github.com/ybainier/Hypodermic/wiki/Registering-components).
