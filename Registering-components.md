@@ -44,6 +44,21 @@ The container will give an instance of `MessageDispatcher` when it is asked to r
 
 **Note**: it will no longer be able to resolve `MessageDispatcher` when you use `as`.
 
+### Using Named
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< MessageDispatcher >().named< IMessageDispatcher >("LeDispatcher");
+
+auto leDispatcher = container->resolveNamed< IMessageDispatcher >("LeDispatcher");
+```
+
+The container looks up for an implementation of `IMessageDispatcher` _named_ LeDispatcher.
+
+**Note**: it won't be able to resolve `IMessageDispatcher` if you don't provide the name you gave at the same time.
+
+
 ### Using AsSelf
 
 ```cpp
