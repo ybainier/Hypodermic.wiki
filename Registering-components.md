@@ -54,7 +54,7 @@ builder.registerType< MessageDispatcher >().named< IMessageDispatcher >("LeDispa
 auto leDispatcher = container->resolveNamed< IMessageDispatcher >("LeDispatcher");
 ```
 
-The container looks up for an implementation of `IMessageDispatcher` _named_ LeDispatcher.
+The container looks up for an implementation of `IMessageDispatcher` named "LeDispatcher".
 
 **Note**: it won't be able to resolve `IMessageDispatcher` if you don't provide the name you gave at the same time.
 
