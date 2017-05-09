@@ -69,11 +69,6 @@ Components are _registered_ in a `ContainerBuilder`.
 ContainerBuilder builder;
 ```
 
-Consider these classes:
-
-![Sample class hierarchy](https://raw.githubusercontent.com/ybainier/Hypodermic/master/resources/home_page_simple_diagram.png "Sample class hierarchy")
-
-
 ### Basics
 
 #### Registering an instance
