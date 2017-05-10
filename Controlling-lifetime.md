@@ -1,3 +1,5 @@
+## Shared instances
+
 When you register an instance, it is automatically supposed to be a _single instance_ that will be shared accross the application through its entire lifespan.
 
 ```cpp
@@ -25,3 +27,7 @@ auto dispatcher1 = container->resolve< IMessageDispatcher >();
 auto dispatcher2 = container->resolve< IMessageDispatcher >();
 assert(dispatcher1 == dispatcher2);
 ```
+
+## Nested containers
+
+blah blah blah
