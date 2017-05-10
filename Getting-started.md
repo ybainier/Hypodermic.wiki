@@ -1,5 +1,7 @@
 ## Designing a trivial application
 
+Nope, I'm good, show me [some advanced features](https://github.com/ybainier/Hypodermic/wiki/Registering-components).
+
 Say we have an application that needs to serialize and write some messages.
 
 ```cpp
