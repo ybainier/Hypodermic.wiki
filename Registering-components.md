@@ -46,6 +46,8 @@ The container will give an instance of `MessageDispatcher` when it is asked to r
 
 ### Using Named
 
+#### On an abstraction
+
 ```cpp
 ContainerBuilder builder;
 
@@ -58,6 +60,17 @@ The container looks up for an implementation of `IMessageDispatcher` named "LeDi
 
 **Note**: it won't be able to resolve `IMessageDispatcher` if you don't provide the name you gave at the same time.
 
+#### On the registered type itself
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< MessageDispatcher >().named("LeDispatcher");
+
+auto leDispatcher = container->resolveNamed< MessageDispatcher >("LeDispatcher");
+```
+
+Using `named` without passing a type does two things: letting the container know about the `MessageDispatcher` implementation named "LeDispatcher" and registering the type as itself. It is basically like calling `asSelf`.
 
 ### Using AsSelf
 
