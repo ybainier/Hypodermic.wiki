@@ -86,6 +86,6 @@ This way, you explicitly tell the container that both `MessageDispatcher` and `I
 
 You can configure Hypodermic to expand or narrow the lifetime of your registrations. Read [this section](https://github.com/ybainier/Hypodermic/wiki/Controlling-lifetime) of the wiki to know how to do it.
 
-## Providing a fallback
+## Providing fallbacks
 
 Read [this section](https://github.com/ybainier/Hypodermic/wiki/Fallback-registrations) to learn how you can free yourself from registering default components in a particular order.
