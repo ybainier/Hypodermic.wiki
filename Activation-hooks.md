@@ -5,7 +5,8 @@ ContainerBuilder builder;
 
 builder.registerType< HostInitializer >()
        .as< IHostInitializer >()
-       .onActivated([](ComponentContext&, const std::shared_ptr< HostInitializer >& instance)
+       .onActivated([](ComponentContext&,
+                       const std::shared_ptr< HostInitializer >& instance)
         {
             instance->initialize();
         });
