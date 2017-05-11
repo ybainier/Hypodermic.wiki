@@ -4,7 +4,15 @@ Welcome to the Hypodermic wiki!
 
 * Beginner's guide: [getting started](https://github.com/ybainier/Hypodermic/wiki/Getting-started)
 
-* Going further: [registering components](https://github.com/ybainier/Hypodermic/wiki/Registering-components)
+* Going further
+  * [Registering components](https://github.com/ybainier/Hypodermic/wiki/Registering-components)
+    * [Hooking activations](https://github.com/ybainier/Hypodermic/wiki/Activation-hooks)
+    * [Controlling lifetime](https://github.com/ybainier/Hypodermic/wiki/Controlling-lifetime)
+    * [Providing fallbacks](https://github.com/ybainier/Hypodermic/wiki/Fallback-registrations)
+  * [Expressing dependencies](https://github.com/ybainier/Hypodermic/wiki/Expressing-dependencies)
+  * [Resolving components](https://github.com/ybainier/Hypodermic/wiki/Resolving-components)
+
+* Get wired to Hypodermic [logger](https://github.com/ybainier/Hypodermic/wiki/Logging)
 
 * Some comparative [benchmarks](https://github.com/ybainier/Hypodermic/wiki/Benchmarks)
 
