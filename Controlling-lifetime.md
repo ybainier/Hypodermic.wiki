@@ -30,4 +30,57 @@ assert(dispatcher1 == dispatcher2);
 
 ## Nested containers
 
-blah blah blah
+Say you already have an instance of a `Container`, you can create a nested container from this one.
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< MessageDispatcher >().as< IMessageDispatcher >().singleInstance();
+
+// container is the instance of the container we already have built earlier
+auto nestedContainer = builder.buildNestedContainerFrom(*container);
+
+auto dispatcher = nestedContainer->resolve< IMessageDispatcher >();
+```
+
+Everything we registered in that nested container will only be resolvable inside of it.
+
+You can even provide some components that are dependencies of other objects registered in a _parent container_.
+
+Say we have a `Persister` that needs a `Configuration`.
+
+```cpp
+class Persister
+{
+public:
+    Persister(const std::shared_ptr< Configuration >& configuration)
+    {
+        if (configuration == nullptr)
+            throw std::invalid_argument("configuration");
+    }
+};
+```
+
+```cpp
+ContainerBuilder builder;
+
+builder.registerType< Persister >();
+
+auto container = builder.build();
+
+auto persister = container->resolve< Persister >();
+```
+
+The resolution of persister will throw because the constructor of `Persister` will be passed `nullptr`. Let's add the registration of configuration in a nested container.
+
+```
+ContainerBuilder anotherBuilder;
+
+anotherBuilder.registerType< Configuration >();
+
+auto nestedContainer = anotherBuilder.buildNestedContainerFrom(*container);
+
+auto persister = nestedContainer->resolve< Persister >();
+```
+
+Now everything is fine if we resolve `Persister` from the nested container. If we did from our root container, we would have an exception since it still doesn't know about `Configuration`.
