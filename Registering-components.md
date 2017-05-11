@@ -82,6 +82,10 @@ builder.registerType< MessageDispatcher >().as< IMessageDispatcher >().asSelf();
 
 This way, you explicitly tell the container that both `MessageDispatcher` and `IMessageDispatcher` can be resolvable.
 
+## Hooking activation
+
+You can provide a hook when instances are _activated_ by the container. [Read the doc here](https://github.com/ybainier/Hypodermic/wiki/Activation-hooks).
+
 ## Controlling lifetime
 
 You can configure Hypodermic to expand or narrow the lifetime of your registrations. Read [this section](https://github.com/ybainier/Hypodermic/wiki/Controlling-lifetime) of the wiki to know how to do it.
