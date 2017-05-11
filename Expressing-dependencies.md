@@ -16,10 +16,10 @@ public:
 You can get injected all the instances of a particular type like this:
 
 ```cpp
-class ConfigurationManager
+class ConfigManager
 {
 public:
-   explicit ConfigurationManager(const std::vector< std::shared_ptr< IConfiguration > >& configurations);
+   ConfigManager(const std::vector< std::shared_ptr< IConfiguration > >& confs);
 };
 ```
 
