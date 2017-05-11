@@ -6,6 +6,7 @@
     * [Controlling lifetime](https://github.com/ybainier/Hypodermic/wiki/Controlling-lifetime)
     * [Providing fallbacks](https://github.com/ybainier/Hypodermic/wiki/Fallback-registrations)
     * [Configuring dependencies explicitly](https://github.com/ybainier/Hypodermic/wiki/Explicit-dependencies)
+    * [Modularizing sets of registrations](https://github.com/ybainier/Hypodermic/wiki/Inheriting-from-ContainerBuilder)
   * [Expressing dependencies](https://github.com/ybainier/Hypodermic/wiki/Expressing-dependencies)
   * [Resolving components](https://github.com/ybainier/Hypodermic/wiki/Resolving-components)
 
