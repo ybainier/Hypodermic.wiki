@@ -51,7 +51,8 @@ The container will give an instance of `MessageDispatcher` when it is asked to r
 ```cpp
 ContainerBuilder builder;
 
-builder.registerType< MessageDispatcher >().named< IMessageDispatcher >("LeDispatcher");
+builder.registerType< MessageDispatcher >()
+       .named< IMessageDispatcher >("LeDispatcher");
 
 auto leDispatcher = container->resolveNamed< IMessageDispatcher >("LeDispatcher");
 ```
