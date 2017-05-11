@@ -5,7 +5,7 @@
     * [Hooking activations](https://github.com/ybainier/Hypodermic/wiki/Activation-hooks)
     * [Controlling lifetime](https://github.com/ybainier/Hypodermic/wiki/Controlling-lifetime)
     * [Providing fallbacks](https://github.com/ybainier/Hypodermic/wiki/Fallback-registrations)
-    * [Configuring dependencies explicitly](https://github.com/ybainier/Hypodermic/wiki/Configuring-dependencies-explicitly)
+    * [Configuring dependencies explicitly](https://github.com/ybainier/Hypodermic/wiki/Explicit-dependencies)
   * [Expressing dependencies](https://github.com/ybainier/Hypodermic/wiki/Expressing-dependencies)
   * [Resolving components](https://github.com/ybainier/Hypodermic/wiki/Resolving-components)
 
