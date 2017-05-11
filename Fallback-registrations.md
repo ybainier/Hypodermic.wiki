@@ -17,8 +17,12 @@ As your application grows in size and complexity, some modules will register the
 ```cpp
 ContainerBuilder builder;
 
-builder.registerType< MessageDispatcher >().as< IMessageDispatcher >();
-builder.registerType< NoopMessageDispatcher >().as< IMessageDispatcher >().useIfNone();
+builder.registerType< MessageDispatcher >()
+       .as< IMessageDispatcher >();
+
+builder.registerType< NoopMessageDispatcher >()
+       .as< IMessageDispatcher >()
+       .useIfNone();
 
 auto container = builder.build();
 
