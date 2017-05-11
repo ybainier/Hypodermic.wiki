@@ -19,7 +19,9 @@ You can explicitly tell the container that an object should be created only once
 ```cpp
 ContainerBuilder builder;
 
-builder.registerType< MessageDispatcher >().as< IMessageDispatcher >().singleInstance();
+builder.registerType< MessageDispatcher >()
+       .as< IMessageDispatcher >()
+       .singleInstance();
 
 auto container = builder.build();
 
