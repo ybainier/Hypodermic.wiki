@@ -85,4 +85,4 @@ auto persister = nestedContainer->resolve< Persister >();
 
 Now everything is fine if we resolve `Persister` from the nested container. If we did from our root container, we would have an exception since it still doesn't know about `Configuration`.
 
-When the nested container is released, that is, we no longer have any reference on it, any resolved objects will remain alive as long as you keep references on them. But I am being obvious here by explaining shared pointers mechanisms right?
+When the _nested container is released_, that is, we no longer have any reference on it, _any resolved objects will remain alive_ as long as you keep references on them. But I am being obvious here by explaining shared pointers mechanisms right?
