@@ -37,7 +37,9 @@ Say you already have an instance of a `Container`, you can create a nested conta
 ```cpp
 ContainerBuilder builder;
 
-builder.registerType< MessageDispatcher >().as< IMessageDispatcher >().singleInstance();
+builder.registerType< MessageDispatcher >()
+       .as< IMessageDispatcher >()
+       .singleInstance();
 
 // container is the instance of the container we already have built earlier
 auto nestedContainer = builder.buildNestedContainerFrom(*container);
