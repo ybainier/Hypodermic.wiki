@@ -1,7 +1,3 @@
-Welcome to the Hypodermic wiki!
-
-
-
 * Beginner's guide: [getting started](https://github.com/ybainier/Hypodermic/wiki/Getting-started)
 
 * Going further
