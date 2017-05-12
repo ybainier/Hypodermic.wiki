@@ -1,3 +1,5 @@
+### Inheriting from ContainerBuilder
+
 It is perfectly sane to provide a `ContainerBuilder` by module.
 
 So you would write something like this:
@@ -42,3 +44,15 @@ void initialize(ContainerBuilder& builder)
 ```
 
 `addRegistrations` allows to _merge_ registrations from one `ContainerBuilder` to another.
+
+### Updating a container
+
+A container can be updated by using a `ContainerBuilder`.
+
+```cpp
+ContainerBuilder builder;
+
+// register some types, etc.
+
+builder.updateContainer(*container);
+```
