@@ -23,4 +23,4 @@ Some comparative [benchmarks](https://github.com/ybainier/Hypodermic/wiki/Benchm
 
 ### Version 1
 
-This of the library is no longer maintained: [building and using version 1](https://github.com/ybainier/Hypodermic/wiki/Building-and-using-version-1).
+This version of the library is no longer maintained: [building and using version 1](https://github.com/ybainier/Hypodermic/wiki/Building-and-using-version-1).
