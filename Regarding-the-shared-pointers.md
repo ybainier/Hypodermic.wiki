@@ -54,4 +54,23 @@ private:
 };
 ```
 
-Wait? What is the container supposed to do here? Inject another instance of `Dispatcher`? Yes, it would definitely do that but that would break the intent here because `IMessageCountProvider` and `IDispatcher` _don't share the same state_.
+What is the container supposed to do here? Inject another instance of `Dispatcher`? Yes, it would definitely do that but that would break the intent here because `IMessageCountProvider` and `IDispatcher` _don't share the same state_.
+
+So let's make it a _single instance_:
+
+```cpp
+builder.registerType< Bus >().singleInstance();
+
+builder.registerType< Dispatcher >()
+       .as< IDispatcher >()
+       .as< IMessageCountProvider >()
+       .singleInstance();
+
+builder.registerType< MessageCountPublisher >();
+```
+
+Now what should we do? This is a single instance, typically transported as a _shared pointer_. But this time, we have to change our components' constructor to accept a `shared_ptr`. Not cool... It breaks the idea of configuring the container at one place and let it control the lifetime of your objects sparing you the cost of maintenance.
+
+This example works/breaks in other ways. We supposedly configured some component to be a _single instance_ but what if we are injected this component as a `shared_ptr` (legit) somewhere and as a `unique_ptr` somewhere else? Should the container remind you by throwing an exception that you did configure the component to be shared? We think that it could...
+
+... But... again, we think that it is easier to focus on a single point of configuration and preventing your components from having to know the lifetime of the dependencies they are injected. Having `shared_ptr` of instances keeps you free to them as transient/non-shared objects under the hood, the contrary is harder.
