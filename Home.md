@@ -13,6 +13,10 @@ Read the [beginner's guide](https://github.com/ybainier/Hypodermic/wiki/Getting-
 * [Expressing dependencies](https://github.com/ybainier/Hypodermic/wiki/Expressing-dependencies)
 * [Resolving components](https://github.com/ybainier/Hypodermic/wiki/Resolving-components)
 
+### Philosophy
+
+Want to [know why](https://github.com/ybainier/Hypodermic/wiki/Regarding-the-shared-pointers) Hypodermic injects _shared pointers_ instead of _references_, _unique pointers_?
+
 ### Logging
 
 Get wired to Hypodermic [logger](https://github.com/ybainier/Hypodermic/wiki/Logging).
