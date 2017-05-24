@@ -34,24 +34,24 @@ builder.registerType< Bus >().singleInstance();
 
 builder.registerType< Dispatcher >()
        .as< IDispatcher >()
-       .as< IInboundMessageCountProvider >();
+       .as< IMessageCountProvider >();
 
-builder.registerType< InboundMessageCountPublisher >();
+builder.registerType< MessageCountPublisher >();
 ```
 
 and
 
 ```cpp
-class InboundMessageCountPublisher
+class MessageCountPublisher
 {
 public:
-    InboundMessageCountPublisher(std::unique_ptr< IInboundMessageCountProvider >&& messageCountProvider)
+    MessageCountPublisher(std::unique_ptr< IMessageCountProvider >&& messageCountProvider)
         : m_messageCountProvider(std::move(messageCountProvider))
     {}
 
 private:
-    std::unique_ptr< IInboundMessageCountProvider > m_messageCountProvider;
+    std::unique_ptr< IMessageCountProvider > m_messageCountProvider;
 };
 ```
 
-Wait? What is the container supposed to do here? Inject another instance of `Dispatcher`? Yes, it would definitely do that but that would break the intent here because `IInboundMessageCountProvider` and `IDispatcher` _don't share the same state_.
+Wait? What is the container supposed to do here? Inject another instance of `Dispatcher`? Yes, it would definitely do that but that would break the intent here because `IMessageCountProvider` and `IDispatcher` _don't share the same state_.
