@@ -1,6 +1,6 @@
-From day one, Hypodermic has been using `std::shared_ptr` when some other librairies allow to inject `std::unique_ptr`, references, etc. It may look like a limitation but we do think it is something good.
+From day one, Hypodermic has been using `std::shared_ptr` when some other libraries allow to inject `std::unique_ptr`, references, etc. It may look like a limitation but we do think it is something good.
 
-What if we know that the instance of a component should be non-shared accross other components, that is, created everytime the container is asked to resolve it? It is true that sometimes we would like to write things like this:
+What if we know that the instance of a component should be non-shared across other components, that is, created every time the container is asked to resolve it? It is true that sometimes we would like to write things like this:
 
 ```cpp
 class Bus
@@ -15,7 +15,7 @@ private:
 };
 ```
 
-We configured the container kind of like this:
+And configure the container kind of like this:
 
 ```cpp
 builder.registerType< Bus >().singleInstance();
@@ -73,4 +73,4 @@ Now what should we do? This is a single instance, typically transported as a _sh
 
 This example works/breaks in other ways. We supposedly configured some component to be a _single instance_ but what if we are injected this component as a `shared_ptr` (legit) somewhere and as a `unique_ptr` somewhere else? Should the container remind you by throwing an exception that you did configure the component to be shared? We think that it could...
 
-... But... again, we think that it is easier to focus on a single point of configuration and preventing your components from having to know the lifetime of the dependencies they are injected. Having `shared_ptr` of instances keeps you free to them as transient/non-shared objects under the hood, the contrary is harder.
+... But... again, we think that it is easier to focus on a single point of configuration and preventing your components from having to know the lifetime of the dependencies they are injected. Having `shared_ptr` of instances keeps you free to use them as transient/non-shared objects under the hood, the contrary is harder.
