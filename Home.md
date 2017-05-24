@@ -15,7 +15,7 @@ Read the [beginner's guide](https://github.com/ybainier/Hypodermic/wiki/Getting-
 
 ### Philosophy
 
-Want to [know why](https://github.com/ybainier/Hypodermic/wiki/Regarding-the-shared-pointers) Hypodermic injects _shared pointers_ instead of _references_, _unique pointers_?
+Want to [know why](https://github.com/ybainier/Hypodermic/wiki/Regarding-the-shared-pointers) Hypodermic injects _shared pointers_ instead of _references_, or _unique pointers_?
 
 ### Logging
 
