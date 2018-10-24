@@ -25,3 +25,7 @@ auto objects = container->resolveAll< T >();
 ```
 
 `objects` is a `std::vector< std::shared_ptr< T > >`.
+
+### Configuring the resolution behavior
+
+Read [this section](https://github.com/ybainier/Hypodermic/wiki/Resolution-behavior-configuration) to learn more about the runtime registration behavior.
