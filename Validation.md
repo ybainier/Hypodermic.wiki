@@ -2,7 +2,7 @@ It can be convenient to test your app container consistency in a unit test. This
 
 Let's register again the types defined in the kind of tutorial presented in the [getting started section](https://github.com/ybainier/Hypodermic/wiki/Getting-started):
 
-```
+```cpp
 Hypodermic::ContainerBuilder builder;
 
 builder.registerType< LengthPrefixedMessageSerializer >().as< IMessageSerializer >();
@@ -11,7 +11,7 @@ builder.registerType< ConsoleMessageWriter >().as< IMessageWriter >();
 
 and validate the `ContainerBuilder`:
 
-```
+```cpp
 builder.validate();
 ```
 
@@ -27,7 +27,7 @@ No exception were thrown? The container is finely configured then.
 
 Let's try again but this time, we won't register `IMessageSerializer`:
 
-```
+```cpp
 Hypodermic::ContainerBuilder builder;
 
 builder.registerType< LengthPrefixedMessageSerializer >();
