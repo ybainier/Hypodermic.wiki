@@ -12,6 +12,7 @@ Read the [beginner's guide](https://github.com/ybainier/Hypodermic/wiki/Getting-
 * [Merging containers](https://github.com/ybainier/Hypodermic/wiki/Merging-containers)
 * [Expressing dependencies](https://github.com/ybainier/Hypodermic/wiki/Expressing-dependencies)
 * [Resolving components](https://github.com/ybainier/Hypodermic/wiki/Resolving-components)
+  * [Configuring the resolution behavior](https://github.com/ybainier/Hypodermic/wiki/Resolution-behavior-configuration)
 * [Validating the container](https://github.com/ybainier/Hypodermic/wiki/Validation)
 
 ### Philosophy
