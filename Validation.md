@@ -1,6 +1,6 @@
 It can be convenient to test your app container consistency in a unit test. This practice makes sure you did not forget to register a bunch of components as you were implementing a new feature.
 
-Let's register again the types defined in the kind of tutorial presented in the [getting started section](https://github.com/ybainier/Hypodermic/wiki/Getting-started):
+Let's again register the types defined in the [getting started section](https://github.com/ybainier/Hypodermic/wiki/Getting-started):
 
 ```cpp
 Hypodermic::ContainerBuilder builder;
@@ -23,9 +23,9 @@ What happens here? Hypodermic will try to resolve every single registration by a
   * Build a `Container`
   * Resolve `IMessageWriter`
 
-No exception were thrown? The container is finely configured then.
+If no exceptions were thrown, the container is correctly configured.
 
-Let's try again but this time, we won't register `IMessageSerializer`:
+Let's try again, but this time we won't register `IMessageSerializer`:
 
 ```cpp
 Hypodermic::ContainerBuilder builder;
@@ -36,7 +36,7 @@ builder.registerType< ConsoleMessageWriter >().as< IMessageWriter >();
 builder.validate();
 ```
 
-and have a look at the validation:
+Have a look at the validation:
 * Validating `LengthPrefixedMessageSerializer`
   * Build a `Container`
   * Resolve `LengthPrefixedMessageSerializer`
@@ -44,4 +44,4 @@ and have a look at the validation:
   * Build a `Container`
   * Resolve `IMessageWriter` -> **exception**
 
-Since `ConsoleMessageWriter` needs to be *injected* an `IMessageSerializer`, the validation of the container throws an exception because it does not know how to instantiate this component, it only knows the concrete type `LengthPrefixedMessageSerializer` but was not tell it implements `IMessageSerializer`.
+Since `ConsoleMessageWriter` needs to be *injected* with an `IMessageSerializer`, the validation of the container throws an exception because it does not know how to instantiate this component.  The container is aware of the concrete type `LengthPrefixedMessageSerializer`, but was not told that it implements `IMessageSerializer`.
